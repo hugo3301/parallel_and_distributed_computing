@@ -1,0 +1,8 @@
+{
+    "code-runner.runInTerminal": true,
+    "code-runner.saveFileBeforeRun": true,
+    "code-runner.fileDirectoryAsCwd": true,
+    "code-runner.executorMap": {
+        "cpp": "cmd /c \"g++ -std=c++17 -O0 -g -fno-tree-vectorize -pthread main.cpp single.cpp threads.cpp threads_simd.cpp matrix.cpp -o main.exe && main.exe\""
+    }
+}
