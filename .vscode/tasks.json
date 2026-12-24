@@ -1,0 +1,21 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Lab 3 - MPI (6)",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "build", "--config", "Release", "--target", "run"],
+            "group": {"kind": "build", "isDefault": true},
+            "problemMatcher": "$msCompile",
+            "dependsOn": "Configure Lab 3"
+        },
+        {
+            "label": "Configure Lab 3",
+            "type": "process",
+            "command": "cmake",
+            "args": ["-S", ".", "-B", "build", "-A", "x64"],
+            "problemMatcher": []
+        }
+    ]
+}

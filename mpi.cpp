@@ -47,7 +47,7 @@ int main(int argc, char** argv) {
     MPI_Reduce(&local, &elapsed, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
     // Завершаем обмен до измерения времени остальных версий.
     MPI_Finalize();
-    int valid = 1;
+    bool valid = true;
     if (rank == 0) {
         const auto start = Clock::now();
         multiply_rows(a.data(), b.data(), ref.data(), n, n);
@@ -63,14 +63,14 @@ int main(int argc, char** argv) {
                                      c.data()+off[i], count[i]/n, n);
             for (auto& worker : workers) worker.join();
             threads = ms(begin, Clock::now());
-            valid &= c == ref;
+            if (c != ref) valid = false;
             std::fill(c.begin(), c.end(), 0);
             begin = Clock::now();
             #pragma omp parallel for schedule(static) num_threads(6)
             for (int i = 0; i < n; ++i)
                 multiply_rows(a.data()+i*n, b.data(), c.data()+i*n, 1, n);
             omp = ms(begin, Clock::now());
-            valid &= c == ref;
+            if (c != ref) valid = false;
         }
         std::cout << std::fixed << std::setprecision(3) << "n=" << n << " ranks=" << peers << " cpu_ms=" << cpu
                   << " mpi_ms=" << elapsed << " threads_ms=" << threads << " omp_ms=" << omp << " match=" << valid << '\n';
