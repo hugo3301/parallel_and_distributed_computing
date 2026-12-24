@@ -1,0 +1,4 @@
+D:/7_semester/parallel_computing/openMP/build/CMakeFiles/task1.dir
+D:/7_semester/parallel_computing/openMP/build/CMakeFiles/task2.dir
+D:/7_semester/parallel_computing/openMP/build/CMakeFiles/edit_cache.dir
+D:/7_semester/parallel_computing/openMP/build/CMakeFiles/rebuild_cache.dir

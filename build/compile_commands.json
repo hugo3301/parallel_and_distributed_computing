@@ -1,0 +1,14 @@
+[
+{
+  "directory": "D:/7_semester/parallel_computing/openMP/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe   -g -std=gnu++17 -O0 -g -fno-tree-vectorize -Wall -Wextra -fopenmp -o CMakeFiles\\task1.dir\\task1.cpp.obj -c D:\\7_semester\\parallel_computing\\openMP\\task1.cpp",
+  "file": "D:/7_semester/parallel_computing/openMP/task1.cpp",
+  "output": "CMakeFiles/task1.dir/task1.cpp.obj"
+},
+{
+  "directory": "D:/7_semester/parallel_computing/openMP/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe   -g -std=gnu++17 -O0 -g -fno-tree-vectorize -Wall -Wextra -fopenmp -o CMakeFiles\\task2.dir\\task2.cpp.obj -c D:\\7_semester\\parallel_computing\\openMP\\task2.cpp",
+  "file": "D:/7_semester/parallel_computing/openMP/task2.cpp",
+  "output": "CMakeFiles/task2.dir/task2.cpp.obj"
+}
+]

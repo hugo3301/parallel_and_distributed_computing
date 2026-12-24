@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/7_semester/parallel_computing/openMP/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
