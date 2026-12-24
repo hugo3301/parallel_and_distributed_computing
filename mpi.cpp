@@ -15,6 +15,7 @@ int main(int argc, char** argv) {
     catch (const std::exception& e) { std::cerr << e.what() << '\n'; }
     MPI_Bcast(&n, 1, MPI_INT, 0, MPI_COMM_WORLD);
     if (!n) { MPI_Finalize(); return 1; }
+    // Число элементов и смещение блока каждого процесса.
     std::vector<int> count(peers), off(peers);
     for (int i = 0; i < peers; ++i) {
         count[i] = (n / peers + (i < n % peers)) * n;
@@ -22,9 +23,16 @@ int main(int argc, char** argv) {
     }
     std::vector<Cell> a, b(n*n);
     std::vector<Result> c, ref;
-    if (rank == 0) { auto pair = inputs(n); a = std::move(pair.first); b = std::move(pair.second); c.resize(n*n); ref.resize(n*n); }
+    if (rank == 0) {
+        auto pair = inputs(n);
+        a = std::move(pair.first);
+        b = std::move(pair.second);
+        c.resize(n*n);
+        ref.resize(n*n);
+    }
     std::vector<Cell> local_a(count[rank]);
     std::vector<Result> local_c(count[rank]);
+    // Рассылаем транспонированную B и отдельные строки A.
     MPI_Barrier(MPI_COMM_WORLD);
     const double t = MPI_Wtime();
     MPI_Bcast(b.data(), n*n, MPI_INT8_T, 0, MPI_COMM_WORLD);
@@ -37,7 +45,7 @@ int main(int argc, char** argv) {
     const double local = (MPI_Wtime() - t) * 1000;
     double elapsed = 0;
     MPI_Reduce(&local, &elapsed, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
-    // Release MPI workers before timing the shared-memory versions.
+    // Завершаем обмен до измерения времени остальных версий.
     MPI_Finalize();
     int valid = 1;
     if (rank == 0) {
@@ -46,6 +54,7 @@ int main(int argc, char** argv) {
         const auto cpu = ms(start, Clock::now());
         valid = c == ref;
         double threads = 0, omp = 0;
+        // Сравнение с ЛР1 и ЛР2 на шести физических ядрах.
         if (peers == 6) {
             std::vector<std::thread> workers;
             auto begin = Clock::now();

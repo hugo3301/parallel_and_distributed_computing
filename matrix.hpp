@@ -21,6 +21,7 @@ inline int size_arg(int argc, char** argv) {
 using Cell = std::int8_t;
 using Result = std::int32_t;
 inline std::pair<std::vector<Cell>,std::vector<Cell>> inputs(int n) {
+    // Столбцы B храним как строки для последовательного чтения.
     std::vector<Cell> a(n*n), bt(n*n);
     std::mt19937 generator(42);
     std::uniform_int_distribution<int> value(-128,127);
