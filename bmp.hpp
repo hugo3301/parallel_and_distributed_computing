@@ -46,10 +46,12 @@ Image load_bmp(const std::string& path) {
     int h = static_cast<std::int32_t>(read_le(header, 22, 4));
     if (w <= 0 || h == 0 || h == std::numeric_limits<int>::min() || w > 16384 || std::abs(h) > 16384)
         throw std::runtime_error("Invalid BMP dimensions");
+    // При отрицательной высоте первая строка файла уже соответствует верху изображения.
     const bool top_down = h < 0;
     h = std::abs(h);
     //подготовить память под результат и под одну строку файла
     Image out{w, h, std::vector<std::uint8_t>(std::size_t(w) * h * 3)};
+    // В BMP каждая строка вместе с дополнением занимает целое число четырёхбайтовых слов.
     std::vector<unsigned char> row((std::size_t(w) * 3 + 3) & ~std::size_t(3));
     //прочитать файл построчно и разложить пиксели в правильном порядке
     file.seekg(read_le(header, 10, 4));
