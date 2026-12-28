@@ -4,12 +4,12 @@
 
 ## Запуск в Windows
 
-Откройте папку с CMakeLists.txt в VS Code и нажмите **Ctrl+Shift+B** для сборки и запуска шести процессов. Нужны MSYS2 UCRT64 с g++ и mingw32-make в PATH, CMake 3.20 или новее, Microsoft MPI Runtime и SDK, процессор x64 с AVX2. Для нестандартного пути к MPI укажите при конфигурации -DMSMPI_ROOT с каталогом, содержащим bin, include и lib.
+Откройте папку с CMakeLists.txt в VS Code и нажмите **Ctrl+Shift+B** для сборки и запуска шести процессов. Нужны MSYS2 UCRT64 с g++ и mingw32-make в PATH, CMake 3.20 или новее, Microsoft MPI Runtime и SDK, процессор x64. Для нестандартного пути к MPI укажите при конфигурации -DMSMPI_ROOT с каталогом, содержащим bin, include и lib.
 
 Одиночный запуск из PowerShell
 
 ```powershell
-cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --target run
 ```
 
@@ -19,6 +19,6 @@ cmake --build build --target run
 
 Команда `.\benchmark.ps1` выполняет 10 запусков на шести процессах и по 3 запуска для 1, 3, 5, 7, 9 и 11 процессов. После успешного завершения заменяет results.txt. Сохраните копию журнала, если хотите оставить прежние измерения.
 
-Серия отчёта получена с GCC 14.2, Release, -O3, -mavx2. Время в миллисекундах. cpu_ms — последовательное умножение, mpi_ms — максимальное время процесса с рассылкой и сбором блоков. Генерация данных, запуск mpiexec и проверки не входят в замеры.
+Серия отчёта получена с GCC 14.2, Debug, -O0, -fno-tree-vectorize. Время в миллисекундах. cpu_ms — последовательное умножение, mpi_ms — максимальное время процесса с рассылкой и сбором блоков. Генерация данных, запуск mpiexec и проверки не входят в замеры.
 
 При шести процессах программа также измеряет std::thread и OpenMP на шести потоках. При других значениях p нули в threads_ms и omp_ms означают, что эти методы не запускались. При match=1 все вычисленные матрицы поэлементно совпали с эталоном. Поле checksum содержит сумму элементов эталона.

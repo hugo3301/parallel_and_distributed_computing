@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
-    cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+    cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Debug
     if ($LASTEXITCODE) { throw 'CMake configuration failed' }
     cmake --build build --target task2
     if ($LASTEXITCODE) { throw 'Build failed' }

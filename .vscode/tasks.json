@@ -5,7 +5,7 @@
             "label": "Lab 3 - MPI (6)",
             "type": "process",
             "command": "cmake",
-            "args": ["--build", "build", "--config", "Release", "--target", "run"],
+            "args": ["--build", "build", "--config", "Debug", "--target", "run"],
             "group": {"kind": "build", "isDefault": true},
             "problemMatcher": "$msCompile",
             "dependsOn": "Configure Lab 3"
@@ -14,7 +14,7 @@
             "label": "Configure Lab 3",
             "type": "process",
             "command": "cmake",
-            "args": ["-S", ".", "-B", "build", "-G", "MinGW Makefiles", "-DCMAKE_BUILD_TYPE=Release"],
+            "args": ["-S", ".", "-B", "build", "-G", "MinGW Makefiles", "-DCMAKE_BUILD_TYPE=Debug"],
             "problemMatcher": []
         }
     ]
