@@ -18,6 +18,7 @@ constexpr int N = 2048, repeats = 10;
 void check(cudaError_t status) {
     if (status != cudaSuccess) throw runtime_error(cudaGetErrorString(status));
 }
+// Буфер владеет памятью GPU. Запрет копирования исключает повторное освобождение одного адреса.
 template<class T> struct Buffer {
     T* p;
     explicit Buffer(size_t n) { check(cudaMalloc(&p, n*sizeof(T))); }
@@ -33,6 +34,7 @@ double elapsed(Clock::time_point t) {
 __host__ __device__ int intensity(const Byte* rgb, int i) {
     return rgb[3*i]+rgb[3*i+1]+rgb[3*i+2];
 }
+// Эталон CPU сначала находит максимум по всему кадру, затем применяет единый порог.
 void cpuFilter(const Byte* src, Byte* dst, int n) {
     int peak = 0;
     for (int i=0; i<n; ++i) peak = max(peak, intensity(src,i));
@@ -45,16 +47,20 @@ void cpuFilter(const Byte* src, Byte* dst, int n) {
 __global__ void findPeak(const Byte* src, int n, int* peak) {
     __shared__ int values[256];
     int t = threadIdx.x, i = blockIdx.x*blockDim.x+t;
+    // Лишние потоки последнего блока записывают ноль и тоже участвуют в барьерах.
     values[t] = i<n ? intensity(src,i) : 0;
     __syncthreads();
+    // После каждого сравнения пар остаётся вдвое меньше кандидатов на максимум.
     for (int s=128; s>0; s/=2) {
         if (t<s && values[t+s]>values[t]) values[t]=values[t+s];
         __syncthreads();
     }
+    // Первые потоки разных блоков меняют одну переменную, поэтому обновление атомарное.
     if (t==0) atomicMax(peak,values[0]);
 }
 __global__ void filterPixels(Byte* rgb, int n, const int* peak) {
     int i = blockIdx.x*blockDim.x+threadIdx.x;
+    // Обнуляем все три канала, если яркость меньше десятой части максимума.
     if (i<n && 10*intensity(rgb,i)<*peak)
         rgb[3*i]=rgb[3*i+1]=rgb[3*i+2]=0;
 }
@@ -69,17 +75,22 @@ void cpuMatrix(const int8_t* a, const int8_t* bt, int32_t* c) {
             c[i*N+j]=sum;
         }
 }
+// Блок вычисляет квадрат 16 × 16 матрицы C. Каждый поток накапливает один элемент.
 __global__ void gpuMatrix(const int8_t* a, const int8_t* bt, int32_t* c) {
     int x=threadIdx.x, y=threadIdx.y;
     int i=blockIdx.y*16+y, j=blockIdx.x*16+x;
+    // Дополнительный столбец меняет шаг между строками tileB и уменьшает конфликты банков памяти.
     __shared__ int tileA[16][16], tileB[16][17];
     int sum=0;
+    // Разбиваем скалярное произведение на участки длиной 16.
     for (int k=0; k<N; k+=16) {
         tileA[y][x]=a[i*N+k+x];
         tileB[y][x]=bt[(blockIdx.x*16+y)*N+k+x];
+        // Ждём загрузки обоих фрагментов всеми потоками блока.
         __syncthreads();
         for (int t=0; t<16; ++t)
             sum += tileA[y][t]*tileB[x][t];
+        // До следующей загрузки каждый поток должен закончить чтение текущих фрагментов.
         __syncthreads();
     }
     c[i*N+j]=sum;
@@ -93,6 +104,7 @@ void measure(string name, vector<T>& ref, vector<T>& out, T* device,
     cudaEvent_t start,stop;
     check(cudaEventCreate(&start));
     check(cudaEventCreate(&stop));
+    // Нулевой запуск прогревает GPU и не попадает в CSV.
     for (int r=0; r<=repeats; ++r) {
         double cpuTime=0;
         if (r) {
@@ -106,12 +118,14 @@ void measure(string name, vector<T>& ref, vector<T>& out, T* device,
         kernel();
         check(cudaGetLastError());
         check(cudaEventRecord(stop));
+        // Копирование на CPU дожидается результата ядра и входит в полное время.
         check(cudaMemcpy(out.data(),device,out.size()*sizeof(T),cudaMemcpyDeviceToHost));
         double total=elapsed(t);
         check(cudaEventSynchronize(stop));
         float compute;
         check(cudaEventElapsedTime(&compute,start,stop));
         if (!r) continue; // прогрев GPU
+        // Сравниваем весь массив. Контрольная сумма нужна для вывода в журнал.
         if (ref!=out) throw runtime_error(name+" mismatch");
         cout << name << "," << r << "," << cpuTime << "," << compute << ","
              << total << ",yes," << accumulate(out.begin(),out.end(),int64_t{0}) << endl;
@@ -131,7 +145,9 @@ void image(int w,int h) {
     measure(name,ref,out,rgb.p,
         [&]{cpuFilter(src.data(),ref.data(),n);},
         [&]{check(cudaMemcpy(rgb.p,src.data(),3*n,cudaMemcpyHostToDevice));
+            // Перед каждым поиском сбрасываем максимум предыдущего кадра.
             check(cudaMemset(peak.p,0,sizeof(int)));},
+        // Округляем число блоков вверх, чтобы обработать и неполный последний блок.
         [&]{findPeak<<<(n+255)/256,256>>>(rgb.p,n,peak.p);
             check(cudaGetLastError());
             filterPixels<<<(n+255)/256,256>>>(rgb.p,n,peak.p);});
@@ -146,6 +162,7 @@ void matrix() {
     uniform_int_distribution<int> value(-128,127);
     for (int i=0;i<N;++i) for (int j=0;j<N;++j) {
         a[i*N+j]=value(gen);
+        // Сразу записываем столбец B как строку BT для последовательного чтения.
         bt[j*N+i]=value(gen);
     }
     Buffer<int8_t> da(N*N),db(N*N);
