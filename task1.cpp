@@ -46,10 +46,12 @@ Image load_bmp(const std::string& path) {
     int h = static_cast<std::int32_t>(read_le(header, 22, 4));
     if (w <= 0 || h == 0 || h == std::numeric_limits<int>::min() || w > 16384 || std::abs(h) > 16384)
         throw std::runtime_error("Invalid BMP dimensions");
+    // При отрицательной высоте первая строка файла уже соответствует верху изображения.
     const bool top_down = h < 0;
     h = std::abs(h);
     //подготовить память под результат и под одну строку файла
     Image out{w, h, std::vector<std::uint8_t>(std::size_t(w) * h * 3)};
+    // В BMP каждая строка вместе с дополнением занимает целое число четырёхбайтовых слов.
     std::vector<unsigned char> row((std::size_t(w) * 3 + 3) & ~std::size_t(3));
     //прочитать файл построчно и разложить пиксели в правильном порядке
     file.seekg(read_le(header, 10, 4));
@@ -100,6 +102,7 @@ void filter_single(const Image& input, Image& output, std::vector<int>& intensit
         max_sum = std::max(max_sum, intensity[i]);
     }
     //обнуление интесивности
+    // Пиксель ровно на границе 10 % сохраняет исходный цвет.
     for (std::size_t i = 0; i < count; ++i)
         for (int c = 0; c < 3; ++c)
             output.rgb[3*i+c] = 10 * intensity[i] < max_sum ? 0 : input.rgb[3*i+c];
@@ -116,6 +119,7 @@ void filter_openmp(const Image& input, Image& output, std::vector<int>& intensit
     }
     // Барьер в конце первого цикла гарантирует готовность max_sum.
     //каждый поток обрабатывает свои пиксели, поэтому записи не пересекаются
+    // Второй проход начинается после редукции, когда порог уже одинаков для всех потоков.
     #pragma omp parallel for num_threads(threads) schedule(static) default(none) shared(input, output, intensity, count, max_sum)
     for (std::size_t i = 0; i < count; ++i)
         for (int c = 0; c < 3; ++c)
@@ -154,6 +158,7 @@ void run_images() {
                     else filter_single(input, out, intensity);
                 });
                 //сравнить результат с однопоточным и добавить время к сумме своего метода
+                // При запуске OpenMP первым эталон уже есть после прогрева на этом изображении.
                 check(out.rgb == single.rgb);
                 totals[method] += seconds;
                 //сохранить параметры и время запуска в CSV, затем вывести их в консоль

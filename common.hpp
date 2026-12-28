@@ -13,6 +13,7 @@ using Clock = std::chrono::steady_clock;
 template<class F> double timed(F action) {
     //запомнить время до выполнения функции или лямбды
     const auto start = Clock::now();
+    // Таймер охватывает только переданное действие. Проверку результата вызываем отдельно.
     action();
     //перевести прошедший интервал в секунды с дробной частью
     return std::chrono::duration<double>(Clock::now() - start).count();

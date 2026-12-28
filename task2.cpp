@@ -110,12 +110,14 @@ void matrix_threads(const Matrix& a, const Matrix& bt, MatrixResult& c,
             continue;
         }
         //запустить поток на своём диапазоне строк, матрицы передать по ссылкам
+        // cref и ref передают матрицы по ссылке. Границы участка каждый поток получает по значению.
         workers.emplace_back(matrix_rows, std::cref(a), std::cref(bt),
                              std::ref(c), size, first, first + count);
         //начало диапазона для следующего потока
         first += count;
     }
     //дождаться всех потоков, после этого матрица результата готова
+    // До выхода из функции должны завершиться все записи в C.
     for (std::thread& worker : workers)
     {
         worker.join();
@@ -154,6 +156,7 @@ void draw_graph() {
             throw std::runtime_error("Invalid matrix measurement");
         const int p = std::stoi(fields[2]);
         //для графика взять только OpenMP и нечётные p из заданной сетки
+        // В CSV есть и другие методы. Для графика берём только точки OpenMP с нечётным p.
         if (fields[1] == "openmp" && p >= 1 && p <= 2 * cores && p % 2 == 1) {
             totals[p] += std::stod(fields[4]);
             ++counts[p];
@@ -225,6 +228,7 @@ void run_matrices() {
         if (method == 0 && run == 1) reference = out;
         //сравнить все элементы, затем дополнительно вычислить контрольную сумму в int64_t
         check(out == reference);
+        // Сумма всех элементов может выйти за пределы int, поэтому начинаем накопление с 64-битного нуля.
         const auto checksum = std::accumulate(out.begin(), out.end(), std::int64_t{0});
         //записать замер в CSV и вывести параметры запуска в консоль
         csv << matrix_size << ',' << names[method] << ',' << p << ',' << run
