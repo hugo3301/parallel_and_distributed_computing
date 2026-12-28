@@ -149,8 +149,8 @@ void draw_graph() {
         std::istringstream row(line);
         std::vector<std::string> fields;
         while (std::getline(row, field, ',')) fields.push_back(field);
-        //ожидаются семь полей и успешная проверка замера для размера 4096
-        if (fields.size() != 7 || fields[0] != "4096" || fields[5] != "yes")
+        //проверить число полей, размер матриц и совпадение с эталоном
+        if (fields.size() != 7 || fields[0] != std::to_string(matrix_size) || fields[5] != "yes")
             throw std::runtime_error("Invalid matrix measurement");
         const int p = std::stoi(fields[2]);
         //для графика взять только OpenMP и нечётные p из заданной сетки
@@ -172,7 +172,8 @@ void draw_graph() {
     svg.exceptions(std::ios::failbit | std::ios::badbit);
     svg << "<svg xmlns='http://www.w3.org/2000/svg' width='900' height='500' viewBox='0 0 900 500'>"
         << "<rect width='900' height='500' fill='white'/><g font-family='Arial' font-size='16' fill='black'>"
-        << "<text x='450' y='28' text-anchor='middle'>OpenMP: 4096 x 4096, int8_t, -O0</text>";
+        << "<text x='450' y='28' text-anchor='middle'>OpenMP: "
+        << matrix_size << " x " << matrix_size << ", int8_t, -O0</text>";
     //нарисовать горизонтальную сетку и подписать значения времени
     for (int i = 0; i <= 6; ++i) {
         const double y = 420 - i * 60, value = maximum * i / 6;
