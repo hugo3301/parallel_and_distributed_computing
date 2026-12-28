@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(opencl_lab5 LANGUAGES CXX)
+add_executable(lab5 main.cpp)
+target_compile_features(lab5 PRIVATE cxx_std_17)
+target_compile_options(lab5 PRIVATE -O0 -fno-tree-vectorize -Wall -Wextra)
+target_include_directories(lab5 PRIVATE include)
+target_link_libraries(lab5 PRIVATE "$ENV{SystemRoot}/System32/OpenCL.dll")
+add_custom_target(run COMMAND "$<TARGET_FILE:lab5>" WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}" DEPENDS lab5)

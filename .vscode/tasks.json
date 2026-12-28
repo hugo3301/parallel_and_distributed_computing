@@ -1,0 +1,4 @@
+{"version":"2.0.0","tasks":[
+ {"label":"Configure","type":"process","command":"cmake","args":["-S",".","-B","build","-G","MinGW Makefiles"]},
+ {"label":"OpenCL","type":"process","command":"cmake","args":["--build","build","--target","run"],"dependsOn":"Configure","group":{"kind":"build","isDefault":true},"problemMatcher":"$gcc"}
+]}
