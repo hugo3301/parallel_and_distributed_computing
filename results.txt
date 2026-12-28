@@ -1,16 +1,28 @@
-n=4096 ranks=6 cpu_ms=6168.491 mpi_ms=2738.398 threads_ms=1741.711 omp_ms=1736.916 match=1
-n=4096 ranks=6 cpu_ms=6359.551 mpi_ms=2208.137 threads_ms=1947.683 omp_ms=1655.995 match=1
-n=4096 ranks=6 cpu_ms=5780.132 mpi_ms=2633.245 threads_ms=1519.266 omp_ms=1673.093 match=1
-n=4096 ranks=6 cpu_ms=7099.594 mpi_ms=2298.523 threads_ms=1997.862 omp_ms=1885.212 match=1
-n=4096 ranks=6 cpu_ms=6398.470 mpi_ms=2768.989 threads_ms=1596.295 omp_ms=1819.610 match=1
-n=4096 ranks=6 cpu_ms=6655.788 mpi_ms=2417.641 threads_ms=1622.874 omp_ms=1751.525 match=1
-n=4096 ranks=6 cpu_ms=5767.285 mpi_ms=2270.122 threads_ms=1751.402 omp_ms=1948.366 match=1
-n=4096 ranks=6 cpu_ms=6300.624 mpi_ms=2141.915 threads_ms=1628.541 omp_ms=1679.749 match=1
-n=4096 ranks=6 cpu_ms=6140.510 mpi_ms=2410.339 threads_ms=1709.650 omp_ms=1587.886 match=1
-n=4096 ranks=6 cpu_ms=5822.197 mpi_ms=2265.837 threads_ms=1842.333 omp_ms=1744.493 match=1
-n=4096 ranks=1 cpu_ms=5971.530 mpi_ms=6159.857 threads_ms=0.000 omp_ms=0.000 match=1
-n=4096 ranks=3 cpu_ms=5802.004 mpi_ms=2610.001 threads_ms=0.000 omp_ms=0.000 match=1
-n=4096 ranks=5 cpu_ms=5955.611 mpi_ms=2306.264 threads_ms=0.000 omp_ms=0.000 match=1
-n=4096 ranks=7 cpu_ms=5834.108 mpi_ms=2263.168 threads_ms=0.000 omp_ms=0.000 match=1
-n=4096 ranks=9 cpu_ms=5936.601 mpi_ms=2361.094 threads_ms=0.000 omp_ms=0.000 match=1
-n=4096 ranks=11 cpu_ms=6079.938 mpi_ms=2510.588 threads_ms=0.000 omp_ms=0.000 match=1
+n=2048 ranks=6 cpu_ms=2318.888 mpi_ms=1247.162 threads_ms=805.572 omp_ms=766.423 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=1865.450 mpi_ms=737.778 threads_ms=459.346 omp_ms=459.845 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=1313.787 mpi_ms=460.251 threads_ms=371.309 omp_ms=434.173 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=1722.493 mpi_ms=619.623 threads_ms=547.208 omp_ms=645.524 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=1806.645 mpi_ms=620.601 threads_ms=427.914 omp_ms=580.981 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=2179.926 mpi_ms=696.394 threads_ms=387.037 omp_ms=459.353 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=1902.518 mpi_ms=889.771 threads_ms=873.619 omp_ms=930.377 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=2256.515 mpi_ms=1038.125 threads_ms=478.713 omp_ms=495.857 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=4420.741 mpi_ms=626.604 threads_ms=1991.469 omp_ms=1647.639 match=1 checksum=557385085
+n=2048 ranks=6 cpu_ms=2329.016 mpi_ms=1016.844 threads_ms=401.073 omp_ms=563.460 match=1 checksum=557385085
+n=2048 ranks=1 cpu_ms=1460.848 mpi_ms=1633.740 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=3 cpu_ms=1523.128 mpi_ms=1012.026 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=5 cpu_ms=2607.759 mpi_ms=596.045 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=7 cpu_ms=2147.083 mpi_ms=622.994 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=9 cpu_ms=1830.055 mpi_ms=585.327 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=11 cpu_ms=1530.395 mpi_ms=660.102 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=11 cpu_ms=1807.212 mpi_ms=675.104 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=9 cpu_ms=1941.527 mpi_ms=775.252 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=7 cpu_ms=1552.320 mpi_ms=707.923 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=5 cpu_ms=1388.753 mpi_ms=493.405 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=3 cpu_ms=1094.573 mpi_ms=520.754 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=1 cpu_ms=1041.920 mpi_ms=1097.084 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=1 cpu_ms=1346.114 mpi_ms=1153.279 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=3 cpu_ms=1680.377 mpi_ms=943.946 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=5 cpu_ms=1574.017 mpi_ms=576.798 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=7 cpu_ms=1468.630 mpi_ms=633.997 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=9 cpu_ms=1447.978 mpi_ms=576.184 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085
+n=2048 ranks=11 cpu_ms=1617.417 mpi_ms=852.006 threads_ms=0.000 omp_ms=0.000 match=1 checksum=557385085

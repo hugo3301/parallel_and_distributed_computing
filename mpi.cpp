@@ -3,6 +3,7 @@
 #include <thread>
 #include <algorithm>
 #include <iomanip>
+#include <numeric>
 #include <mpi.h>
 
 int main(int argc, char** argv) {
@@ -57,6 +58,7 @@ int main(int argc, char** argv) {
         // Сравнение с ЛР1 и ЛР2 на шести физических ядрах.
         if (peers == 6) {
             std::vector<std::thread> workers;
+            std::fill(c.begin(), c.end(), 0);
             auto begin = Clock::now();
             for (int i = 0; i < peers; ++i)
                 workers.emplace_back(multiply_rows, a.data()+off[i], b.data(),
@@ -73,7 +75,8 @@ int main(int argc, char** argv) {
             if (c != ref) valid = false;
         }
         std::cout << std::fixed << std::setprecision(3) << "n=" << n << " ranks=" << peers << " cpu_ms=" << cpu
-                  << " mpi_ms=" << elapsed << " threads_ms=" << threads << " omp_ms=" << omp << " match=" << valid << '\n';
+                  << " mpi_ms=" << elapsed << " threads_ms=" << threads << " omp_ms=" << omp << " match=" << valid
+                  << " checksum=" << std::accumulate(ref.begin(), ref.end(), std::int64_t{0}) << '\n';
     }
 
     return valid ? 0 : 2;

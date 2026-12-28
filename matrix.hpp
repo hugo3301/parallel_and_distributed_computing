@@ -9,7 +9,7 @@
 #include <string_view>
 
 inline int size_arg(int argc, char** argv) {
-    if (argc == 1) return 4096;
+    if (argc == 1) return 2048;
     if (argc != 2) throw std::invalid_argument("usage: executable [matrix_side]");
     std::string_view s(argv[1]);
     int n = 0;
