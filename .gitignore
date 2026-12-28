@@ -1,0 +1,7 @@
+/build/
+/build-msvc/
+
+/results/*.bin
+/results/*.txt
+/*.bin
+/*.csv
